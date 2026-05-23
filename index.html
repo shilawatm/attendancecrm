@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Attendance CRM</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      background:#f5f7fb;
+      color:#1e293b;
+    }
+
+    /* HEADER */
+
+    header{
+      width:100%;
+      background:#0f172a;
+      padding:18px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      position:sticky;
+      top:0;
+      z-index:1000;
+    }
+
+    .logo{
+      color:#fff;
+      font-size:28px;
+      font-weight:700;
+    }
+
+    .logo span{
+      color:#38bdf8;
+    }
+
+    nav a{
+      color:#fff;
+      text-decoration:none;
+      margin-left:28px;
+      font-size:15px;
+      transition:.3s;
+    }
+
+    nav a:hover{
+      color:#38bdf8;
+    }
+
+    /* HERO */
+
+    .hero{
+      min-height:90vh;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:60px 8%;
+      gap:40px;
+      background:linear-gradient(135deg,#0f172a,#1e3a8a);
+      color:#fff;
+      flex-wrap:wrap;
+    }
+
+    .hero-content{
+      flex:1;
+      min-width:300px;
+    }
+
+    .hero-content h1{
+      font-size:58px;
+      line-height:1.2;
+      margin-bottom:20px;
+    }
+
+    .hero-content p{
+      font-size:18px;
+      line-height:1.8;
+      margin-bottom:30px;
+      color:#dbeafe;
+    }
+
+    .hero-btns{
+      display:flex;
+      gap:15px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:14px 28px;
+      border-radius:10px;
+      text-decoration:none;
+      font-weight:600;
+      transition:.3s;
+    }
+
+    .btn-primary{
+      background:#38bdf8;
+      color:#0f172a;
+    }
+
+    .btn-primary:hover{
+      background:#fff;
+    }
+
+    .btn-secondary{
+      border:2px solid #fff;
+      color:#fff;
+    }
+
+    .btn-secondary:hover{
+      background:#fff;
+      color:#0f172a;
+    }
+
+    .hero-image{
+      flex:1;
+      min-width:300px;
+      text-align:center;
+    }
+
+    .dashboard-card{
+      background:#fff;
+      border-radius:20px;
+      padding:30px;
+      color:#111827;
+      box-shadow:0 15px 40px rgba(0,0,0,0.2);
+    }
+
+    .dashboard-card h3{
+      margin-bottom:20px;
+    }
+
+    .stat-box{
+      display:flex;
+      justify-content:space-between;
+      margin-bottom:15px;
+      padding:15px;
+      border-radius:12px;
+      background:#f1f5f9;
+    }
+
+    /* FEATURES */
+
+    .features{
+      padding:80px 8%;
+      text-align:center;
+    }
+
+    .section-title{
+      font-size:40px;
+      margin-bottom:15px;
+      color:#0f172a;
+    }
+
+    .section-subtitle{
+      color:#64748b;
+      margin-bottom:50px;
+    }
+
+    .feature-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:25px;
+    }
+
+    .feature-card{
+      background:#fff;
+      padding:30px;
+      border-radius:18px;
+      box-shadow:0 5px 20px rgba(0,0,0,0.08);
+      transition:.3s;
+    }
+
+    .feature-card:hover{
+      transform:translateY(-8px);
+    }
+
+    .feature-icon{
+      width:70px;
+      height:70px;
+      border-radius:15px;
+      background:#dbeafe;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:30px;
+      margin:0 auto 20px;
+    }
+
+    .feature-card h3{
+      margin-bottom:12px;
+      color:#0f172a;
+    }
+
+    .feature-card p{
+      color:#64748b;
+      line-height:1.7;
+    }
+
+    /* CTA */
+
+    .cta{
+      margin:80px 8%;
+      background:linear-gradient(135deg,#2563eb,#38bdf8);
+      border-radius:25px;
+      padding:70px 30px;
+      text-align:center;
+      color:#fff;
+    }
+
+    .cta h2{
+      font-size:42px;
+      margin-bottom:20px;
+    }
+
+    .cta p{
+      max-width:700px;
+      margin:auto;
+      line-height:1.8;
+      margin-bottom:30px;
+    }
+
+    /* FOOTER */
+
+    footer{
+      background:#0f172a;
+      color:#cbd5e1;
+      text-align:center;
+      padding:25px;
+      margin-top:60px;
+    }
+
+    /* MOBILE */
+
+    @media(max-width:768px){
+
+      header{
+        flex-direction:column;
+        gap:15px;
+      }
+
+      nav{
+        display:flex;
+        flex-wrap:wrap;
+        justify-content:center;
+      }
+
+      nav a{
+        margin:8px 12px;
+      }
+
+      .hero{
+        text-align:center;
+        padding-top:40px;
+      }
+
+      .hero-content h1{
+        font-size:40px;
+      }
+
+      .hero-btns{
+        justify-content:center;
+      }
+
+      .section-title{
+        font-size:32px;
+      }
+
+      .cta h2{
+        font-size:32px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+
+  <header>
+    <div class="logo">Attendance<span>CRM</span></div>
+
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">Features</a>
+      <a href="#">Pricing</a>
+      <a href="#">About</a>
+      <a href="#">Contact</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="hero-content">
+      <h1>Smart Attendance & Employee Management CRM</h1>
+
+      <p>
+        Manage employee attendance, leave requests, live tracking,
+        payroll integration, and productivity monitoring from one
+        powerful dashboard.
+      </p>
+
+      <div class="hero-btns">
+        <a href="#" class="btn btn-primary">Start Free Trial</a>
+        <a href="#" class="btn btn-secondary">Watch Demo</a>
+      </div>
+    </div>
+
+    <div class="hero-image">
+
+      <div class="dashboard-card">
+        <h3>Today's Attendance</h3>
+
+        <div class="stat-box">
+          <span>Present Employees</span>
+          <strong>124</strong>
+        </div>
+
+        <div class="stat-box">
+          <span>Absent Employees</span>
+          <strong>08</strong>
+        </div>
+
+        <div class="stat-box">
+          <span>Late Check-ins</span>
+          <strong>14</strong>
+        </div>
+
+        <div class="stat-box">
+          <span>Remote Employees</span>
+          <strong>22</strong>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FEATURES -->
+
+  <section class="features">
+
+    <h2 class="section-title">Powerful CRM Features</h2>
+
+    <p class="section-subtitle">
+      Everything your business needs to manage attendance and employees efficiently.
+    </p>
+
+    <div class="feature-grid">
+
+      <div class="feature-card">
+        <div class="feature-icon">⏰</div>
+        <h3>Attendance Tracking</h3>
+        <p>
+          Real-time employee attendance tracking with check-in and check-out records.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">📍</div>
+        <h3>Live Location</h3>
+        <p>
+          Track field employees using GPS-based live location monitoring system.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">📅</div>
+        <h3>Leave Management</h3>
+        <p>
+          Easy leave request approval workflow for HR and managers.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3>Reports & Analytics</h3>
+        <p>
+          Generate detailed attendance and productivity reports instantly.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">💼</div>
+        <h3>Employee CRM</h3>
+        <p>
+          Maintain complete employee records and activity history securely.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🔔</div>
+        <h3>Instant Notifications</h3>
+        <p>
+          Send alerts for late entries, leave approvals, and announcements.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CTA -->
+
+  <section class="cta">
+
+    <h2>Ready to Simplify Attendance Management?</h2>
+
+    <p>
+      Join thousands of businesses using AttendanceCRM to improve employee
+      productivity and workforce management.
+    </p>
+
+    <a href="#" class="btn btn-primary">
+      Get Started Now
+    </a>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+    © 2026 AttendanceCRM. All Rights Reserved.
+  </footer>
+
+</body>
+</html>
